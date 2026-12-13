@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06b6d4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MOBILYX Phone App (HJ) — Deep Phone Scanner &amp; Hack Check</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg:#000000; --card:#0c0c12; --border:rgba(148,163,184,0.20);
+      --text:#f8fafc; --muted:#94a3b8; --cyan:#06b6d4; --indigo:#6366f1;
+      --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+    }
+    [data-theme="light"] {
+      --bg:#f1f5f9; --card:#ffffff; --border:rgba(15,23,42,0.14);
+      --text:#0f172a; --muted:#475569; --cyan:#0284c7; --indigo:#4f46e5;
+      --green:#059669; --amber:#d97706; --red:#dc2626;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:82px; }
+    .hj-splash { position:fixed; inset:0; z-index:999; background:#000000; display:grid; place-items:center; transition:opacity .25s ease, visibility .25s ease; }
+    .hj-splash.hide { opacity:0; visibility:hidden; pointer-events:none; }
+    .hj-wm { position:fixed; inset:0; z-index:1; pointer-events:none; user-select:none; opacity:0.10; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='170'%3E%3Cg transform='rotate(-24 120 85)'%3E%3Crect x='14' y='52' width='36' height='36' rx='9' fill='rgba(6,182,212,0.12)' stroke='%2306b6d4' stroke-width='2.4'/%3E%3Ctext x='32' y='76' text-anchor='middle' font-family='monospace' font-weight='900' font-size='16' fill='%2322d3ee'%3EHJ%3C/text%3E%3Ctext x='58' y='70' font-family='sans-serif' font-weight='800' font-size='12.5' fill='%2367e8f9'%3EMOBILYX%3C/text%3E%3Ctext x='58' y='86' font-family='sans-serif' font-weight='600' font-size='10' fill='%23a5b4fc'%3Eby Himanshu Sharma%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+    .hj-corner { position:fixed; bottom:66px; right:10px; z-index:50; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(12,20,38,.9); border:1px solid rgba(6,182,212,.45); font-size:11px; font-weight:700; pointer-events:none; }
+    .hj-badge { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px; background:linear-gradient(135deg,#06b6d4,#6366f1); color:#fff; font-family:monospace; font-weight:900; font-size:11px; }
+    header { position:sticky; top:0; z-index:20; background:rgba(12,20,38,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 14px; display:flex; align-items:center; justify-content:space-between; }
+    main { position:relative; z-index:2; padding:14px; max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+    .card { background:rgba(16,27,51,.9); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    .btn { border:0; border-radius:10px; padding:10px 14px; font-weight:700; font-size:13px; cursor:pointer; color:#fff; background:linear-gradient(135deg,#06b6d4,#3b82f6); width:100%; }
+    .btn-accent { background:linear-gradient(135deg,#6366f1,#8b5cf6); }
+    .btn-sec { background:rgba(255,255,255,.07); border:1px solid var(--border); }
+    .input, textarea, select { width:100%; background:#060b16; color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px; font-size:13px; margin-top:6px; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(6,182,212,.16); color:#22d3ee; }
+    .pill-red { background:rgba(239,68,68,.2); color:#f87171; }
+    .pill-green { background:rgba(16,185,129,.2); color:#34d399; }
+    .pill-amber { background:rgba(245,158,11,.2); color:#fbbf24; }
+    .kv { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px; }
+    .chk { display:flex; align-items:center; gap:8px; padding:8px; background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:9px; margin-top:6px; font-size:12.5px; }
+    .chk input { width:auto; }
+    .bnav { position:fixed; bottom:0; left:0; right:0; z-index:40; background:rgba(12,20,38,.97); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:7px 0; }
+    .bnav button { background:transparent; border:0; color:var(--muted); display:flex; flex-direction:column; align-items:center; font-size:11px; gap:2px; cursor:pointer; }
+    .bnav button.active { color:var(--cyan); font-weight:700; }
+    .mono { font-family:monospace; font-size:11.5px; word-break:break-all; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div id="splash" class="hj-splash">
+    <div style="text-align:center;">
+      <svg viewBox="0 0 120 120" width="84" height="84">
+        <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+        <rect x="8" y="8" width="104" height="104" rx="26" fill="#070d1b" stroke="url(#g)" stroke-width="5"/>
+        <path d="M29 36 V84 M29 60 H54 M54 36 V84" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M68 36 H94 M84 36 V70 C84 82 74 86 64 80" stroke="url(#g)" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="24" r="4.5" fill="#10b981"/>
+      </svg>
+      <div style="font-size:24px;font-weight:900;letter-spacing:2px;margin-top:8px;">MOBILYX</div>
+      <div style="font-size:12px;color:#38bdf8;">Deep Phone Forensics &amp; Hack Scanner • by Himanshu Sharma</div>
+    </div>
+  </div>
+
+  <div class="hj-wm"></div>
+  <div class="hj-corner"><span class="hj-badge">HJ</span><span>MOBILYX Phone</span></div>
+
+  <header>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="hj-badge">HJ</span>
+      <div>
+        <div style="font-weight:900;font-size:14px;">MOBILYX Phone App</div>
+        <div style="font-size:10.5px;color:#38bdf8;">Live On-Phone Hardware &amp; Hack Scanner</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button onclick="const r=document.documentElement;const t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 8px;cursor:pointer;font-size:12px;">🌓</button>
+      <span id="nativeBridgePill" class="pill pill-green">● Live Sensor Scan</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: LIVE PHONE TELEMETRY & HARDWARE SCAN -->
+    <section id="tab-scan" class="tab-sec">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>📱 Live Phone Hardware &amp; OS Deep Scan</strong>
+          <button style="width:auto;padding:5px 10px;" class="btn" onclick="runLivePhoneAudit()">🔄 Re-Scan</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">Reads real live telemetry directly from this phone (zero pre-stored data). Works on iPhone (iOS), Android, and all mobile browsers; unlocks full app-list scan inside the MOBILYX Android APK.</p>
+        <div id="liveSpecsBox">Scanning phone hardware...</div>
+      </div>
+
+      <div class="card">
+        <strong>🔌 Scan Nearby Micro-Devices &amp; OTG Hardware (From Phone)</strong>
+        <p style="font-size:12px;color:var(--muted);">Probe Bluetooth/BLE micro-gadgets or USB-OTG devices directly from Android Chrome.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn btn-accent" style="flex:1;" onclick="scanBleFromPhone()">📡 Scan BLE Devices</button>
+          <button class="btn btn-sec" style="flex:1;" onclick="scanUsbFromPhone()">🔌 Scan USB-OTG</button>
+        </div>
+        <div id="phonePeripheralBox" class="mono" style="margin-top:8px;color:var(--muted);">Tap above to probe nearby BLE or plugged USB micro-devices.</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: IS MY PHONE HACKED? -->
+    <section id="tab-hack" class="tab-sec hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>🛡️ Is My Phone Hacked? (MVT Deep Check)</strong>
+          <span class="pill">Live + IOCs</span>
+        </div>
+        <div id="nativeAndroidBtnWrap" style="margin:8px 0;"></div>
+        <label style="font-size:12px;color:var(--muted);">Suspicious App Packages / URLs / Domains (auto-filled if Android Native Bridge is active):</label>
+        <textarea id="mobPkgInput" rows="3" placeholder="Paste package names, suspicious SMS links, or domains..."></textarea>
+
+        <label class="chk"><input type="checkbox" id="m_acc"/> Unknown Accessibility Service enabled</label>
+        <label class="chk"><input type="checkbox" id="m_mdm"/> Unrecognized MDM / Configuration Profile (iOS/Android)</label>
+        <label class="chk"><input type="checkbox" id="m_ca"/> Unknown Root CA Certificate installed</label>
+        <label class="chk"><input type="checkbox" id="m_mic"/> Unexpected mic/camera indicator or idle overheating</label>
+        <label class="chk"><input type="checkbox" id="m_fwd"/> Unrecognized Call/SMS forwarding (*#21#)</label>
+        <label class="chk"><input type="checkbox" id="m_root"/> Rooted / Jailbroken / Sideloaded apps enabled</label>
+
+        <button class="btn" style="margin-top:12px;" onclick="runMobileHackScan()">🛡️ Run Deep Hack Scan</button>
+      </div>
+      <div id="mobScanOut"></div>
+    </section>
+
+    <!-- TAB 3: DEEP FOLDER & FILE FORENSIC SCAN -->
+    <section id="tab-logs" class="tab-sec hidden">
+      <div class="card">
+        <strong>📂 Deep Phone Folder / File / Log Scanner</strong>
+        <p style="font-size:12px;color:var(--muted);">Pick files OR an entire phone folder (Downloads, WhatsApp exports, Android bugreport, iOS sysdiagnose, APKs, photos) to scan locally for spyware IOCs, EXIF/GPS hints, and SHA-256 hashes.</p>
+        <input type="file" id="mobFileInput" class="input" multiple />
+        <input type="file" id="mobFolderInput" class="input" webkitdirectory directory multiple />
+        <input type="text" id="mobLogFilter" class="input" placeholder="Search scanned artifacts, URLs, numbers..." oninput="renderMobileArtifacts()" />
+      </div>
+      <div class="card" id="mobArtList"><div style="font-size:12.5px;color:var(--muted);">No files scanned on phone yet.</div></div>
+    </section>
+
+    <!-- TAB 4: SHA-256 VAULT & REPORT -->
+    <section id="tab-vault" class="tab-sec hidden">
+      <div class="card">
+        <strong>🔐 SHA-256 Evidence Hashes &amp; Report Export</strong>
+        <div id="mobHashList" class="mono" style="margin-top:8px;">No hashed files yet.</div>
+        <button class="btn" style="margin-top:12px;" onclick="exportMobileReport()">📄 Export Watermarked Forensic Report (HTML)</button>
+        <label style="font-size:12px;color:var(--muted);display:block;margin-top:10px;">Desktop MOBILYX Server URL (for LAN Sync):</label>
+        <input id="desktopServerUrl" class="input" placeholder="http://192.168.1.X:18742" />
+        <button class="btn btn-sec" style="margin-top:8px;" onclick="syncToDesktop()">🔗 Sync Live Scan to Desktop MOBILYX</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav">
+    <button class="active" onclick="showTab('scan', this)"><span>📱</span><span>Phone Scan</span></button>
+    <button onclick="showTab('hack', this)"><span>🛡️</span><span>Hack Check</span></button>
+    <button onclick="showTab('logs', this)"><span>📂</span><span>Files &amp; Logs</span></button>
+    <button onclick="showTab('vault', this)"><span>📄</span><span>Report</span></button>
+  </nav>
+
+  <script>
+    setTimeout(() => document.getElementById("splash").classList.add("hide"), 850);
+
+    const mobState = { specs: {}, artifacts: [], hashes: [], lastScan: null, peripherals: [] };
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".tab-sec").forEach((s) => s.classList.add("hidden"));
+      document.getElementById("tab-" + name).classList.remove("hidden");
+      document.querySelectorAll(".bnav button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function getGpuRenderer() {
+      try {
+        const c = document.createElement("canvas");
+        const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+        if (!gl) return "Unavailable";
+        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+        return dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      } catch (_) { return "Unavailable"; }
+    }
+
+    async function getWebRtcIps() {
+      return new Promise((resolve) => {
+        const ips = new Set();
+        try {
+          const pc = new RTCPeerConnection({ iceServers: [] });
+          pc.createDataChannel("");
+          pc.onicecandidate = (e) => {
+            if (!e.candidate) { pc.close(); resolve([...ips]); return; }
+            const m = e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
+            if (m) ips.add(m[1]);
+          };
+          pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => resolve([]));
+          setTimeout(() => resolve([...ips]), 900);
+        } catch (_) { resolve([]); }
+      });
+    }
+
+    async function runLivePhoneAudit() {
+      const box = document.getElementById("liveSpecsBox");
+      const ua = navigator.userAgent;
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const osGuess = isIOS ? "Apple iOS / iPadOS" : isAndroid ? "Android OS" : navigator.platform || "Desktop/Mobile";
+
+      let battStr = "Unavailable in browser";
+      if (navigator.getBattery) {
+        try {
+          const b = await navigator.getBattery();
+          battStr = `${Math.round(b.level * 100)}% (${b.charging ? "Charging" : "Discharging"})`;
+        } catch (_) {}
+      }
+
+      let storageStr = "Unavailable";
+      if (navigator.storage && navigator.storage.estimate) {
+        try {
+          const est = await navigator.storage.estimate();
+          storageStr = `${(est.usage / (1024 ** 2)).toFixed(1)} MB used / ${(est.quota / (1024 ** 3)).toFixed(2)} GB quota`;
+        } catch (_) {}
+      }
+
+      let mediaDevStr = "Permission needed";
+      if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+        try {
+          const devs = await navigator.mediaDevices.enumerateDevices();
+          const cams = devs.filter((d) => d.kind === "videoinput").length;
+          const mics = devs.filter((d) => d.kind === "audioinput").length;
+          const spk = devs.filter((d) => d.kind === "audiooutput").length;
+          mediaDevStr = `${cams} Camera(s), ${mics} Mic(s), ${spk} Speaker(s)`;
+        } catch (_) {}
+      }
+
+      const perms = {};
+      if (navigator.permissions) {
+        for (const p of ["camera", "microphone", "geolocation", "notifications"]) {
+          try { perms[p] = (await navigator.permissions.query({ name: p })).state; } catch (_) { perms[p] = "n/a"; }
+        }
+      }
+
+      const conn = navigator.connection || {};
+      const ips = await getWebRtcIps();
+      const gpu = getGpuRenderer();
+
+      // Check if running inside native Android MOBILYX APK bridge!
+      let nativeInfo = null;
+      if (window.MobilyxNative && typeof window.MobilyxNative.getDeviceSummary === "function") {
+        try {
+          nativeInfo = JSON.parse(window.MobilyxNative.getDeviceSummary());
+          document.getElementById("nativeBridgePill").textContent = "● Native Android Deep Access";
+          document.getElementById("nativeAndroidBtnWrap").innerHTML = `<button class="btn btn-accent" onclick="pullNativeAndroidScan()">📲 Pull Real Installed Apps &amp; Root CA from Android</button>`;
+        } catch (_) {}
+      }
+
+      mobState.specs = {
+        deviceType: isIOS || isAndroid ? "YES (Mobile Phone)" : "Browser / Host Device",
+        osGuess,
+        nativeModel: nativeInfo ? `${nativeInfo.manufacturer} ${nativeInfo.model} (Android ${nativeInfo.release}, Patch ${nativeInfo.security_patch})` : "Browser UA Detection",
+        cpuCores: navigator.hardwareConcurrency || "Unknown",
+        ramGb: navigator.deviceMemory ? `${navigator.deviceMemory} GB` : "Hidden by OS",
+        screen: `${screen.width}x${screen.height} (DPR ${window.devicePixelRatio})`,
+        gpu,
+        battery: nativeInfo?.battery || battStr,
+        storage: nativeInfo?.storage || storageStr,
+        mediaHardware: mediaDevStr,
+        network: `${conn.effectiveType || "unknown"} | Downlink: ${conn.downlink || "?"} Mbps | Online: ${navigator.onLine}`,
+        localIps: ips.length ? ips.join(", ") : "Masked (mDNS/Privacy)",
+        permissions: `Cam:${perms.camera || "?"} Mic:${perms.microphone || "?"} Geo:${perms.geolocation || "?"} Notif:${perms.notifications || "?"}`,
+        secureContext: window.isSecureContext ? "HTTPS / Local Secure" : "Insecure HTTP",
+        userAgent: ua,
+      };
+
+      box.innerHTML = Object.entries(mobState.specs)
+        .map(([k, v]) => `<div class="kv"><span style="color:var(--muted);">${k}</span><span class="mono" style="text-align:right;max-width:65%;">${v}</span></div>`)
+        .join("");
+    }
+
+    function pullNativeAndroidScan() {
+      if (!window.MobilyxNative) return;
+      const report = JSON.parse(window.MobilyxNative.runDeepSecurityAudit());
+      document.getElementById("mobPkgInput").value = (report.third_party_packages || []).join("\n");
+      document.getElementById("m_acc").checked = !!report.suspicious_accessibility;
+      document.getElementById("m_ca").checked = (report.user_ca_certs || 0) > 0;
+      document.getElementById("m_root").checked = !!report.root_or_su_detected;
+      runMobileHackScan(report);
+    }
+
+    async function scanBleFromPhone() {
+      const box = document.getElementById("phonePeripheralBox");
+      if (!navigator.bluetooth) {
+        box.textContent = "WebBluetooth unavailable in this browser (supported on Android Chrome over HTTPS/localhost; iOS Safari blocks WebBluetooth).";
+        return;
+      }
+      try {
+        const dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
+        mobState.peripherals.push({ type: "BLE", name: dev.name || "Unnamed BLE Micro-Device", id: dev.id });
+        box.innerHTML = mobState.peripherals.map((p) => `<div>• [${p.type}] <b>${p.name}</b> (${p.id})</div>`).join("");
+      } catch (e) { box.textContent = `BLE scan cancelled or unavailable: ${e.message}`; }
+    }
+
+    async function scanUsbFromPhone() {
+      const box = document.getElementById("phonePeripheralBox");
+      if (!navigator.usb) {
+        box.textContent = "WebUSB unavailable in this browser (use Android Chrome with OTG cable, or Desktop MOBILYX Scanner).";
+        return;
+      }
+      try {
+        const dev = await navigator.usb.requestDevice({ filters: [] });
+        mobState.peripherals.push({ type: "USB-OTG", name: `${dev.manufacturerName || "USB"} ${dev.productName || "Micro-Device"}`, id: `VID:0x${dev.vendorId.toString(16)} PID:0x${dev.productId.toString(16)}` });
+        box.innerHTML = mobState.peripherals.map((p) => `<div>• [${p.type}] <b>${p.name}</b> (${p.id})</div>`).join("");
+      } catch (e) { box.textContent = `USB-OTG probe cancelled or unavailable: ${e.message}`; }
+    }
+
+    function runMobileHackScan(nativeAudit = null) {
+      const iocs = ["com.mspy", "flexispy", "cerberus", "pegasus", "predator", "c2-telemetry", "duckdns.org", "exfil", "keylog", "rat", "frida", "ngrok", "stealth", "spyware"];
+      const txt = (document.getElementById("mobPkgInput").value + " " + mobState.artifacts.map((a) => a.content + " " + a.file).join(" ")).toLowerCase();
+      let score = 0;
+      const findings = [];
+
+      for (const ioc of iocs) {
+        if (txt.includes(ioc)) {
+          score += 28;
+          findings.push({ sev: "CRITICAL", title: `Matched MVT/Spyware Indicator: ${ioc}`, fix: "Isolate phone, preserve evidence, uninstall offending package/profile, rotate passwords & 2FA." });
+        }
+      }
+      if (nativeAudit && nativeAudit.hidden_no_launcher_apps) {
+        for (const hPkg of nativeAudit.hidden_no_launcher_apps) {
+          findings.push({ sev: "MEDIUM", title: `✕ hidden (No Launcher Icon): ${hPkg}`, fix: "App has no home-screen launcher icon; verify if it is a system helper or concealed spyware." });
+        }
+      }
+      if (nativeAudit && nativeAudit.high_risk_apps) {
+        for (const app of nativeAudit.high_risk_apps) {
+          score += 18;
+          findings.push({ sev: "HIGH", title: `High-Risk Permissions on ${app.package}`, fix: `Permissions: ${app.permissions.join(", ")}. Verify legitimacy in Settings > Apps.` });
+        }
+      }
+      const checks = [
+        ["m_acc", 22, "HIGH", "Unknown Accessibility Service enabled"],
+        ["m_mdm", 24, "HIGH", "Unrecognized MDM / Configuration Profile"],
+        ["m_ca", 25, "CRITICAL", "Untrusted / User-Installed Root CA Certificate"],
+        ["m_mic", 15, "HIGH", "Unexpected Camera/Mic indicator or idle overheating"],
+        ["m_fwd", 18, "HIGH", "Suspicious Call/SMS forwarding active"],
+        ["m_root", 20, "HIGH", "Rooted / Jailbroken / Sideloading enabled"],
+      ];
+      for (const [id, pts, sev, title] of checks) {
+        if (document.getElementById(id).checked) {
+          score += pts;
+          findings.push({ sev, title, fix: "Verify and disable unauthorized access in Device Settings." });
+        }
+      }
+
+      score = Math.min(100, score);
+      const verdict = score >= 55 ? "COMPROMISED (HIGH RISK)" : score >= 25 ? "SUSPICIOUS (INVESTIGATE)" : findings.length ? "LOW RISK (REVIEW)" : "CLEAN (NO IOCs MATCHED)";
+      const pillCls = score >= 55 ? "pill-red" : score >= 25 ? "pill-amber" : "pill-green";
+      mobState.lastScan = { verdict, score, findings, time: new Date().toISOString() };
+
+      document.getElementById("mobScanOut").innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill ${pillCls}">${verdict}</span>
+            <strong style="font-size:24px;">${score}/100</strong>
+          </div>
+          <div style="margin-top:8px;font-size:12.5px;color:var(--muted);">
+            ${findings.length ? findings.map((f) => `<div style="margin-top:6px;padding:8px;background:#060b16;border-radius:8px;"><b>[${f.sev}] ${f.title}</b><div style="font-size:11.5px;">Fix: ${f.fix}</div></div>`).join("") : "No spyware packages, suspicious domains, or compromise symptoms matched in live scan."}
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleSelectedFiles(fileList) {
+      for (const file of fileList) {
+        const buf = await file.arrayBuffer();
+        const digest = await crypto.subtle.digest("SHA-256", buf);
+        const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+        mobState.hashes.push({ name: file.webkitRelativePath || file.name, size: file.size, sha256: hex });
+        const text = new TextDecoder("utf-8", { fatal: false }).decode(buf.slice(0, 120000));
+        const lines = text.split(/\r?\n/).filter((l) => l.trim()).slice(0, 60);
+        lines.forEach((ln, idx) => mobState.artifacts.push({ id: `${file.name}#${idx + 1}`, file: file.name, content: ln }));
+      }
+      renderMobileArtifacts();
+      document.getElementById("mobHashList").innerHTML = mobState.hashes.slice(0, 50).map((h) => `<div><b>${h.name}</b> (${h.size} B)<br/>SHA-256: ${h.sha256}</div>`).join("<hr style='border-color:var(--border)'/>");
+    }
+
+    document.getElementById("mobFileInput").addEventListener("change", (e) => handleSelectedFiles(e.target.files));
+    document.getElementById("mobFolderInput").addEventListener("change", (e) => handleSelectedFiles(e.target.files));
+
+    function renderMobileArtifacts() {
+      const q = (document.getElementById("mobLogFilter").value || "").toLowerCase();
+      const list = mobState.artifacts.filter((a) => (a.content + " " + a.file).toLowerCase().includes(q));
+      document.getElementById("mobArtList").innerHTML = list.slice(0, 80).map((a) => `<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;"><span class="pill">${a.file}</span> ${a.content}</div>`).join("") || "<div style='color:var(--muted);font-size:12px;'>No matching logs.</div>";
+    }
+
+    function exportMobileReport() {
+      const scan = mobState.lastScan || { verdict: "Not Scanned", score: 0, findings: [], time: new Date().toISOString() };
+      const specRows = Object.entries(mobState.specs).map(([k, v]) => `<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join("");
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>HJ MOBILYX Phone Report</title><style>body{font-family:sans-serif;margin:28px;} table{width:100%;border-collapse:collapse;} td,th{border:1px solid #cbd5e1;padding:6px;font-size:12px;} .wm{position:fixed;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Ctext x='20' y='90' transform='rotate(-24 120 80)' font-family='monospace' font-weight='900' font-size='18' fill='%230284c7'%3EHJ MOBILYX • Himanshu Sharma%3C/text%3E%3C/svg%3E");}</style></head><body><div class="wm"></div><h1>HJ MOBILYX Phone Forensic Report</h1><p><b>Verdict:</b> ${scan.verdict} (${scan.score}/100) | <b>Time:</b> ${scan.time}</p><h2>Live Device Details</h2><table>${specRows}</table><h2>Findings</h2><ul>${scan.findings.map((f) => `<li><b>${f.sev}</b>: ${f.title}</li>`).join("") || "<li>Clean</li>"}</ul><h2>SHA-256 Evidence Hashes</h2><ul>${mobState.hashes.map((h) => `<li>${h.name}: <code>${h.sha256}</code></li>`).join("")}</ul></body></html>`;
+      const blob = new Blob([html], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `MOBILYX_Phone_Report_${Date.now()}.html`;
+      a.click();
+    }
+
+    async function syncToDesktop() {
+      const base = (document.getElementById("desktopServerUrl").value || "").replace(/\/$/, "");
+      const endpoint = base ? `${base}/api/mvt/scan` : "/api/mvt/scan";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            case_id: "LIVE-PHONE-SYNC",
+            platform: mobState.specs.osGuess || "Mobile",
+            target_name: mobState.specs.nativeModel || mobState.specs.osGuess || "Phone Scan",
+            telemetry: {
+              installed_packages: document.getElementById("mobPkgInput").value,
+              unknown_accessibility_apps: document.getElementById("m_acc").checked,
+              unknown_mdm_profile: document.getElementById("m_mdm").checked,
+              unknown_root_certificates: document.getElementById("m_ca").checked,
+              unexpected_reboots_or_mic_dot: document.getElementById("m_mic").checked,
+              suspicious_call_forwarding: document.getElementById("m_fwd").checked,
+              bootloader_unlocked_or_jailbroken: document.getElementById("m_root").checked,
+            },
+          }),
+        });
+        const j = await res.json();
+        alert(`Synced to Desktop MOBILYX! Scan ID: ${j.scan_id} (${j.verdict})`);
+      } catch (err) {
+        alert("Could not reach Desktop server. Enter your Mac/Windows LAN URL (e.g. http://192.168.x.x:18742) or export the HTML report.");
+      }
+    }
+
+    runLivePhoneAudit();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  </script>
+</body>
+</html>

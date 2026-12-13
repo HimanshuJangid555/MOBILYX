@@ -1,0 +1,21 @@
+{
+  "name": "MOBILYX — Mobile Forensics (HJ)",
+  "short_name": "MOBILYX",
+  "description": "Mobile Forensics, Log Analyzer & Phone Hack Checker by Himanshu Sharma (HJ)",
+  "start_url": "/mobile/MOBILYX_Mobile_App.html",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/assets/hj_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/hj_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
